@@ -7,3 +7,5 @@ obj
 Thumbs.db
 *.suo
 *.user
+build
+available_args.txt

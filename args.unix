@@ -1,0 +1,64 @@
+# ==============================================================================
+# 基本发布版本配置 (Basic Release Configuration)
+# ==============================================================================
+
+# 关闭调试模式，这将开启多项优化
+is_debug = false
+
+# 启用官方构建模式，以获得最高级别的优化
+is_official_build = true
+
+# 移除所有符号信息，以减小最终二进制文件的大小
+symbol_level = 0
+
+# ==============================================================================
+# 性能优化 (Performance Optimizations)
+# ==============================================================================
+
+# 强制 V8 以速度为最优化目标
+v8_force_optimize_speed = true
+
+# 启用链接时优化 (Link Time Optimization)，这可以进一步优化整个程序
+use_thin_lto = true
+
+# 在可能的情况下，将代码折叠以减小二进制大小并可能提高缓存效率
+use_icf = true
+
+# ==============================================================================
+# V8 特定功能和优化 (V8-Specific Features and Optimizations)
+# ==============================================================================
+
+# 启用 V8 的 Turbofan 编译器，这是一个用于生成高度优化机器码的JIT编译器
+v8_enable_turbofan = true
+
+# 启用 Maglev 编译器，这是一个中间层JIT编译器，用于在Turbofan之前快速生成性能不错的代码
+v8_enable_maglev = true
+
+# 启用 Sparkplug，这是一个非优化的JIT编译器，可以快速生成基线代码
+v8_enable_sparkplug = true
+
+# 启用指针压缩，这在64位架构上可以减少内存使用并可能提高性能
+v8_enable_pointer_compression = true
+
+v8_enable_memory_sealing = false
+
+# ==============================================================================
+# 组件和依赖项配置 (Component and Dependency Configuration)
+# ==============================================================================
+
+# 关闭组件构建模式，将所有代码链接到一个单独的库中，这对于性能至关重要
+is_component_build = false
+
+# 禁用不必要的调试功能
+v8_enable_debugging_features = false
+
+# 禁用句柄区域的内存清零，这在生产环境中可以带来微小的性能提升
+v8_enable_handle_zapping = false
+
+v8_enable_i18n_support = false
+
+chrome_pgo_phase = 0
+is_chrome_branded = false
+use_dummy_lastchange = true
+enable_rust = true
+treat_warnings_as_errors = false
